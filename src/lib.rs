@@ -38,7 +38,9 @@ pub trait Cmdlet: std::fmt::Debug {
 #[derive(Debug)]
 pub struct GetCmdlet;
 impl Cmdlet for GetCmdlet {
-    fn name(&self) -> &str { "Get" }
+    fn name(&self) -> &str {
+        "Get"
+    }
     fn execute(&self, args: &[String]) -> Result<String, PowerShellError> {
         if args.is_empty() {
             return Ok("Usage: Get <object>".to_string());
@@ -50,7 +52,9 @@ impl Cmdlet for GetCmdlet {
 #[derive(Debug)]
 pub struct SetCmdlet;
 impl Cmdlet for SetCmdlet {
-    fn name(&self) -> &str { "Set" }
+    fn name(&self) -> &str {
+        "Set"
+    }
     fn execute(&self, args: &[String]) -> Result<String, PowerShellError> {
         if args.len() < 2 {
             return Ok("Usage: Set <property> <value>".to_string());
@@ -102,7 +106,11 @@ impl PowerShell {
             }
             let cmdlet = tokens[0].to_string();
             let args = tokens[1..].iter().map(|s| s.to_string()).collect();
-            pipeline.push(PSCommand { cmdlet, args, pipeline: Vec::new() });
+            pipeline.push(PSCommand {
+                cmdlet,
+                args,
+                pipeline: Vec::new(),
+            });
         }
 
         if pipeline.is_empty() {
@@ -114,14 +122,18 @@ impl PowerShell {
     }
 
     pub fn execute(&self, cmd: &PSCommand) -> Result<String, PowerShellError> {
-        let cmdlet = self.cmdlets.get(&cmd.cmdlet)
+        let cmdlet = self
+            .cmdlets
+            .get(&cmd.cmdlet)
             .ok_or_else(|| PowerShellError::CmdletNotFound(cmd.cmdlet.clone()))?;
 
         let mut output = cmdlet.execute(&cmd.args)?;
 
         // Execute pipeline
         for next in &cmd.pipeline {
-            let next_cmdlet = self.cmdlets.get(&next.cmdlet)
+            let next_cmdlet = self
+                .cmdlets
+                .get(&next.cmdlet)
                 .ok_or_else(|| PowerShellError::CmdletNotFound(next.cmdlet.clone()))?;
             output = next_cmdlet.execute(&next.args)?;
         }
