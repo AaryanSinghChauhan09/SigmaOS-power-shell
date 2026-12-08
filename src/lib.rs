@@ -55,19 +55,26 @@ impl PsEnv {
     }
 
     pub fn cwd(&self) -> PathBuf {
-        self.cwd.lock().unwrap().clone()
+        self.cwd.lock().unwrap_or_else(|e| e.into_inner()).clone()
     }
 
     pub fn set_cwd(&self, dir: PathBuf) {
-        *self.cwd.lock().unwrap() = dir;
+        *self.cwd.lock().unwrap_or_else(|e| e.into_inner()) = dir;
     }
 
     pub fn get_var(&self, name: &str) -> Option<String> {
-        self.vars.lock().unwrap().get(name).cloned()
+        self.vars
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .get(name)
+            .cloned()
     }
 
     pub fn set_var(&self, name: &str, value: String) {
-        self.vars.lock().unwrap().insert(name.to_string(), value);
+        self.vars
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .insert(name.to_string(), value);
     }
 
     pub fn vars(&self) -> Vec<(String, String)> {
