@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! power-shell — PowerShell-like command interpreter.
 //!
 //! Usage:

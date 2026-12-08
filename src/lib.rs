@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! PowerShell-like command interpreter for SigmaOS.
 //!
 //! Implements the cmdlet pattern, pipeline execution (each stage receives
