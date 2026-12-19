@@ -1,6 +1,6 @@
 ---
 name: sigmaos-power-shell-maintenance
-description: Maintain SigmaOS-power-shell (system): PowerShell-like command interpreter with cmdlets and pipeline execution
+description: "Maintain SigmaOS-power-shell (system): PowerShell-like command interpreter with cmdlets and pipeline execution"
 ---
 
 # SigmaOS-power-shell Maintenance & Parity Skill
