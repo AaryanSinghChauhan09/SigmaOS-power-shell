@@ -4,7 +4,7 @@ PowerShell-like command interpreter with cmdlets and pipeline execution
 
 ## Overview
 
-`SigmaOS-power-shell` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-power-shell` — PowerShell-like command interpreter with cmdlets and pipeline execution. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
