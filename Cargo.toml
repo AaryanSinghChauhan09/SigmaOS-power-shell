@@ -2,7 +2,7 @@
 name = "sigmaos-power-shell"
 version = "0.1.0"
 edition = "2021"
-description = "PowerShell-like command interpreter for SigmaOS"
+description = "PowerShell-like command interpreter with cmdlets and pipeline execution"
 license = "GPL-3.0-or-later"
 repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-power-shell"
 
