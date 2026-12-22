@@ -4,7 +4,7 @@ PowerShell-like command interpreter with cmdlets and pipeline execution
 
 ## Component contract
 
-- **Provides:** shell-interpreter, cmdlet-framework, pipeline-execution
+- **Provides:** `shell-interpreter`, `cmdlet-framework`, `pipeline-execution`
 - **Maturity:** Implemented
 - **Language:** rust
 
