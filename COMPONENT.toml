@@ -4,6 +4,7 @@ tier = 2
 stability = "beta"
 language = "rust"
 description = "PowerShell-like command interpreter with cmdlets and pipeline execution"
+license = "GPL-3.0-or-later"
 upstream = []
 
 [contract]
